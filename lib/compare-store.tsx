@@ -7,11 +7,13 @@ interface CompareItem {
   title: string
   price: number
   rating: number
+  reviews: number
   duration: string
   location: string
   category: string
   image: string
   highlights: string[]
+  groupSize: string
 }
 
 interface CompareContextType {

@@ -129,9 +129,9 @@ export default function DashboardPage() {
             >
               <tab.icon className="w-4 h-4" />
               {tab.label}
-              {'count' in tab && tab.count > 0 && (
+              {(tab as any).count > 0 && (
                 <span className="w-5 h-5 bg-orange-600 text-white text-[10px] rounded-full flex items-center justify-center">
-                  {tab.count}
+                  {(tab as any).count}
                 </span>
               )}
             </button>

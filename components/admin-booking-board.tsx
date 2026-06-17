@@ -13,9 +13,12 @@ const TOUR_OPTIONS = [
   'Custom Tour',
 ]
 
-const emptyBooking = {
+const emptyBooking: {
+  clientName: string; clientEmail: string; tour: string; destination: string;
+  requestedDate: string; groupSize: number; amount: number; notes: string; status: string;
+} = {
   clientName: '', clientEmail: '', tour: TOUR_OPTIONS[0], destination: '',
-  requestedDate: '', groupSize: 2, amount: 0, notes: '', status: 'pending' as const,
+  requestedDate: '', groupSize: 2, amount: 0, notes: '', status: 'pending',
 }
 
 export default function AdminBookingBoard() {
@@ -74,7 +77,7 @@ export default function AdminBookingBoard() {
   const handleSave = () => {
     if (!form.clientName || !form.clientEmail || !form.requestedDate) return
     if (editingBooking) {
-      updateBooking(editingBooking.id, { ...form })
+      updateBooking(editingBooking.id, { ...form, status: form.status as 'pending' | 'confirmed' | 'rejected' })
     } else {
       addBooking({
         bookingRef: `INDT-${Date.now().toString(36).toUpperCase()}`,

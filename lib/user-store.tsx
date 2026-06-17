@@ -207,6 +207,8 @@ export function useUser() {
       registerUser: () => ({ success: false, error: 'Not initialized' } as const),
       updateProfile: () => ({ success: false, error: 'Not initialized' } as const),
       deleteAccount: () => ({ success: false, error: 'Not initialized' } as const),
+      resetPassword: () => ({ success: false, error: 'Not initialized' }),
+      logoutUser: () => {},
       isLoggedIn: false,
       getUser: () => undefined,
     }

@@ -372,11 +372,11 @@ export default function AdminDashboardPage() {
                   <Icon className={`w-5 h-5 ${stat.color}`} />
                 </div>
                 <div className={`flex items-center gap-0.5 text-xs font-medium ${
-                  stat.changeType === 'up' ? 'text-green-600' :
-                  stat.changeType === 'down' ? 'text-red-600' : 'text-muted-foreground'
+                  (stat as any).changeType === 'up' ? 'text-green-600' :
+                  (stat as any).changeType === 'down' ? 'text-red-600' : 'text-muted-foreground'
                 }`}>
-                  {stat.changeType === 'up' && <ArrowUpRight className="w-3 h-3" />}
-                  {stat.changeType === 'down' && <ArrowDownRight className="w-3 h-3" />}
+                  {(stat as any).changeType === 'up' && <ArrowUpRight className="w-3 h-3" />}
+                  {(stat as any).changeType === 'down' && <ArrowDownRight className="w-3 h-3" />}
                   {stat.change}
                 </div>
               </div>

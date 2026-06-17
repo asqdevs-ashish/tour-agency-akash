@@ -27,11 +27,13 @@ export default function CompareButton({ tourId, className = '' }: CompareButtonP
         title: tour.title,
         price: tour.price,
         rating: tour.rating,
+        reviews: tour.reviews,
         duration: tour.duration,
         location: tour.location,
         category: tour.category,
         image: tour.image,
         highlights: tour.highlights,
+        groupSize: tour.groupSize,
       })
     }
   }

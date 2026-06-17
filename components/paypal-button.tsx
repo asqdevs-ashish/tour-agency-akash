@@ -57,10 +57,11 @@ function PayPalButtonContent({
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to create order')
       return data.orderId
-    } catch (err: any) {
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to create order'
       setStatus('error')
-      setErrorMsg(err.message)
-      onError?.(err.message)
+      setErrorMsg(message)
+      onError?.(message)
       throw err
     }
   }
@@ -77,10 +78,11 @@ function PayPalButtonContent({
       if (!res.ok) throw new Error(result.error || 'Failed to capture payment')
       setStatus('success')
       onSuccess?.()
-    } catch (err: any) {
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to capture payment'
       setStatus('error')
-      setErrorMsg(err.message)
-      onError?.(err.message)
+      setErrorMsg(message)
+      onError?.(message)
     }
   }
 
@@ -134,9 +136,10 @@ function PayPalButtonContent({
         createOrder={createOrder}
         onApprove={onApprove}
         onError={(err) => {
+          const message = typeof err === 'object' && err !== null && 'message' in err ? String((err as any).message) : 'Payment failed'
           setStatus('error')
-          setErrorMsg(err.message)
-          onError?.(err.message)
+          setErrorMsg(message)
+          onError?.(message)
         }}
         disabled={status === 'processing'}
       />
